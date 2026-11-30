@@ -510,3 +510,7 @@ button.is-pressed, .book.is-pressed, .choice.is-pressed, .page.is-pressed,
 .calgrid span{position:relative;padding:8px 0;font-size:13px;color:var(--muted);border-radius:8px}
 .calgrid span.has{background:var(--bg-soft);color:var(--ink);font-weight:600}
 .calgrid i{position:absolute;right:4px;top:3px;font-size:9px;font-style:normal;color:#86868b}
+
+.studybar .counter{display:inline-flex;align-items:center;gap:10px}
+.studybar .skip{font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.studybar .skip.is-pressed{opacity:.6}

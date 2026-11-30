@@ -71,8 +71,19 @@ export default function Vocab({
     return (
       <div className="study">
         <div className="studybar">
-          <span>
+          <span className="counter">
             {index < weakCount ? 0 : index - weakCount + 1} / 20
+            {index < weakCount && (
+              <button
+                className="skip"
+                onClick={() => {
+                  setIndex(weakCount);
+                  setShown(false);
+                }}
+              >
+                跳过
+              </button>
+            )}
           </span>
           <button onClick={() => setQueue(null)}>关闭</button>
         </div>
