@@ -54,9 +54,13 @@ export function shuffle<T>(list: T[]): T[] {
   return a;
 }
 
-export function buildQueue(state: BookState, kind: Kind, size = 20): Entry[] {
+/** 生词先过，不计入 20 个新词的额度；新词随机打乱 */
+export function buildQueue(state: BookState, kind: Kind, size = 20):
+  { list: Entry[]; weakCount: number } {
   const s = vocabStats(state, kind);
-  return [...shuffle(s.due), ...shuffle(s.fresh)].slice(0, size);
+  const weak = shuffle(s.due);
+  const fresh = shuffle(s.fresh).slice(0, size);
+  return { list: [...weak, ...fresh], weakCount: weak.length };
 }
 
 export type Mark = "again" | "hard" | "know";

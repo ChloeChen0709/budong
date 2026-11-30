@@ -13,6 +13,7 @@ export default function Vocab({
 }) {
   const [kind, setKind] = useState<Kind>("w");
   const [queue, setQueue] = useState<Entry[] | null>(null);
+  const [weakCount, setWeakCount] = useState(0);
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(false);
   const [deckIndex, setDeckIndex] = useState(0);
@@ -44,10 +45,11 @@ export default function Vocab({
   const goal = state.vocabGoal;
 
   const start = (k: Kind) => {
-    const q = buildQueue(state, k);
-    if (!q.length) return;
+    const { list, weakCount: wc } = buildQueue(state, k);
+    if (!list.length) return;
     setKind(k);
-    setQueue(q);
+    setQueue(list);
+    setWeakCount(wc);
     setIndex(0);
     setShown(false);
   };
@@ -70,7 +72,7 @@ export default function Vocab({
       <div className="study">
         <div className="studybar">
           <span>
-            {index + 1} / {queue.length}
+            {index < weakCount ? 0 : index - weakCount + 1} / 20
           </span>
           <button onClick={() => setQueue(null)}>关闭</button>
         </div>
