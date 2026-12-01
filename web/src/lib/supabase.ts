@@ -54,7 +54,7 @@ export async function signInWithEmail(email: string) {
   if (!supabase) throw new Error("未配置云端");
   const { error } = await supabase.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: window.location.origin },
+    options: { emailRedirectTo: window.location.origin + import.meta.env.BASE_URL },
   });
   if (error) throw error;
 }

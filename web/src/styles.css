@@ -514,3 +514,16 @@ button.is-pressed, .book.is-pressed, .choice.is-pressed, .page.is-pressed,
 .studybar .counter{display:inline-flex;align-items:center;gap:10px}
 .studybar .skip{font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px}
 .studybar .skip.is-pressed{opacity:.6}
+
+.swipe{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.swipe-act{
+  position:absolute;right:0;top:0;bottom:0;width:84px;
+  background:var(--ink);color:#fff;font-size:14px;border-radius:0;
+}
+.swipe-body{
+  position:relative;display:flex;justify-content:space-between;gap:14px;
+  padding:12px 0;background:#fff;font-size:15px;
+  transition:transform .26s cubic-bezier(.25,.1,.25,1);
+}
+.swipe-body b{color:var(--muted);font-weight:400;font-size:14px;text-align:right}
+.words .swipe:last-child{border-bottom:0}

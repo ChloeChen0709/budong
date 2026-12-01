@@ -196,10 +196,15 @@ export default function Vocab({
               <div className="words">
                 <h3>{sheet === "weak" ? "生词本" : "已掌握"}</h3>
                 {(sheet === "weak" ? stats.weak : stats.mastered).map((e) => (
-                  <p key={e.q}>
-                    <span>{e.q}</span>
-                    <b>{e.a}</b>
-                  </p>
+                  <SwipeRow
+                    key={e.q}
+                    word={e.q}
+                    meaning={e.a ?? ""}
+                    action={sheet === "weak" ? "认识" : "模糊"}
+                    onAct={() =>
+                      onChange(markWord(state, kind, e.q, sheet === "weak" ? "know" : "hard"))
+                    }
+                  />
                 ))}
                 {!(sheet === "weak" ? stats.weak : stats.mastered).length && <p className="hint">暂无</p>}
               </div>
@@ -246,6 +251,57 @@ function Calendar({ days }: { days: Record<string, number> }) {
             {d && days[key(d)] ? <i>{days[key(d)]}</i> : null}
           </span>
         ))}
+      </div>
+    </div>
+  );
+}
+
+/** 左滑露出一枚操作按钮 */
+function SwipeRow({
+  word,
+  meaning,
+  action,
+  onAct,
+}: {
+  word: string;
+  meaning: string;
+  action: string;
+  onAct: () => void;
+}) {
+  const [dx, setDx] = useState(0);
+  const [open, setOpen] = useState(false);
+  const start = useRef(0);
+  const moving = useRef(false);
+  const W = 84;
+
+  return (
+    <div className="swipe">
+      <button className="swipe-act" onClick={onAct}>
+        {action}
+      </button>
+      <div
+        className="swipe-body"
+        style={{ transform: `translateX(${open ? -W : dx}px)` }}
+        onTouchStart={(e) => {
+          start.current = e.touches[0].clientX;
+          moving.current = true;
+        }}
+        onTouchMove={(e) => {
+          if (!moving.current) return;
+          const d = e.touches[0].clientX - start.current;
+          setDx(Math.max(-W, Math.min(0, (open ? -W : 0) + d)));
+        }}
+        onTouchEnd={(e) => {
+          if (!moving.current) return;
+          moving.current = false;
+          const d = e.changedTouches[0].clientX - start.current;
+          const next = (open ? -W : 0) + d < -W / 2;
+          setOpen(next);
+          setDx(next ? -W : 0);
+        }}
+      >
+        <span>{word}</span>
+        <b>{meaning}</b>
       </div>
     </div>
   );
