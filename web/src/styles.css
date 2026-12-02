@@ -527,3 +527,10 @@ button.is-pressed, .book.is-pressed, .choice.is-pressed, .page.is-pressed,
 }
 .swipe-body b{color:var(--muted);font-weight:400;font-size:14px;text-align:right}
 .words .swipe:last-child{border-bottom:0}
+
+.wsearch{
+  width:100%;margin:0 0 6px;padding:9px 12px;border-radius:10px;
+  background:var(--bg-soft);border:0;outline:none;font-size:14px;color:var(--ink);
+}
+.wsearch::placeholder{color:#b8b8bd}
+.wsearch::-webkit-search-cancel-button{-webkit-appearance:none}

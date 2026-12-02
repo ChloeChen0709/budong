@@ -19,6 +19,7 @@ export default function Vocab({
   const [deckIndex, setDeckIndex] = useState(0);
   const [drag, setDrag] = useState(0);
   const [sheet, setSheet] = useState<"weak" | "mastered" | "cal" | "goal" | null>(null);
+  const [sheetQ, setSheetQ] = useState("");
   const startX = useRef(0);
   const dragging = useRef(false);
 
@@ -160,12 +161,12 @@ export default function Vocab({
       </div>
       <ul className="lists">
         <li>
-          <button className="rowbtn" onClick={() => setSheet("weak")}>
+          <button className="rowbtn" onClick={() => { setSheetQ(""); setSheet("weak"); }}>
             生词本<b>{stats.weak.length}</b>
           </button>
         </li>
         <li>
-          <button className="rowbtn" onClick={() => setSheet("mastered")}>
+          <button className="rowbtn" onClick={() => { setSheetQ(""); setSheet("mastered"); }}>
             已掌握<b>{stats.mastered.length}</b>
           </button>
         </li>
@@ -195,7 +196,19 @@ export default function Vocab({
             ) : (
               <div className="words">
                 <h3>{sheet === "weak" ? "生词本" : "已掌握"}</h3>
-                {(sheet === "weak" ? stats.weak : stats.mastered).map((e) => (
+                <input
+                  className="wsearch"
+                  type="search"
+                  placeholder="搜索单词或释义"
+                  value={sheetQ}
+                  onChange={(e) => setSheetQ(e.target.value)}
+                />
+                {(sheet === "weak" ? stats.weak : stats.mastered)
+                  .filter((e) => {
+                    const k = sheetQ.trim().toLowerCase();
+                    return !k || e.q.toLowerCase().includes(k) || (e.a ?? "").toLowerCase().includes(k);
+                  })
+                  .map((e) => (
                   <SwipeRow
                     key={e.q}
                     word={e.q}
@@ -207,6 +220,11 @@ export default function Vocab({
                   />
                 ))}
                 {!(sheet === "weak" ? stats.weak : stats.mastered).length && <p className="hint">暂无</p>}
+                {(sheet === "weak" ? stats.weak : stats.mastered).length > 0 &&
+                  !(sheet === "weak" ? stats.weak : stats.mastered).some((e) => {
+                    const k = sheetQ.trim().toLowerCase();
+                    return !k || e.q.toLowerCase().includes(k) || (e.a ?? "").toLowerCase().includes(k);
+                  }) && <p className="hint">没有匹配的单词</p>}
               </div>
             )}
           </div>
