@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import type { BookState, Entry, Pack } from "../data/types";
-import { buildQueue, markWord, vocabStats, type Kind, type Mark } from "../data/vocab";
+import { buildQueue, markWord, vocabEntries, vocabStats, type Kind, type Mark } from "../data/vocab";
 
 export default function Vocab({
   pack,
@@ -14,6 +14,7 @@ export default function Vocab({
   const [kind, setKind] = useState<Kind>("w");
   const [queue, setQueue] = useState<Entry[] | null>(null);
   const [weakCount, setWeakCount] = useState(0);
+  const [find, setFind] = useState("");
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(false);
   const [deckIndex, setDeckIndex] = useState(0);
@@ -86,8 +87,42 @@ export default function Vocab({
               </button>
             )}
           </span>
+          <input
+            className="sfinder"
+            type="search"
+            placeholder="搜索"
+            value={find}
+            onChange={(e) => setFind(e.target.value)}
+          />
           <button onClick={() => setQueue(null)}>关闭</button>
         </div>
+        {(() => {
+          const k = find.trim().toLowerCase();
+          if (!k) return null;
+          const hits = vocabEntries(state.notes, kind)
+            .filter((e) => e.q.toLowerCase().includes(k) || (e.a ?? "").toLowerCase().includes(k))
+            .slice(0, 30);
+          return (
+            <div className="sfound">
+              {hits.length === 0 && <p className="hint">没有匹配的单词</p>}
+              {hits.map((e) => (
+                <button
+                  key={e.q}
+                  className="srow"
+                  onClick={() => {
+                    const at = queue.findIndex((x) => x.q === e.q);
+                    if (at >= 0) setIndex(at);
+                    setShown(false);
+                    setFind("");
+                  }}
+                >
+                  <span>{e.q}</span>
+                  <b>{e.a}</b>
+                </button>
+              ))}
+            </div>
+          );
+        })()}
         <button className="card flip" key={`${kind}-${index}`} onClick={() => setShown(true)}>
           <span className="word">{entry.q}</span>
           {shown && (

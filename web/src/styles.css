@@ -534,3 +534,13 @@ button.is-pressed, .book.is-pressed, .choice.is-pressed, .page.is-pressed,
 }
 .wsearch::placeholder{color:#b8b8bd}
 .wsearch::-webkit-search-cancel-button{-webkit-appearance:none}
+
+.studybar .sfinder{
+  flex:1 1 auto;min-width:0;margin:0 10px;padding:7px 10px;border-radius:9px;
+  background:var(--bg-soft);border:0;outline:none;font-size:13.5px;color:var(--ink);
+}
+.studybar .sfinder::placeholder{color:#b8b8bd}
+.studybar .sfinder::-webkit-search-cancel-button{-webkit-appearance:none}
+.sfound{margin:0 0 8px;max-height:46vh;overflow:auto}
+.srow{display:flex;justify-content:space-between;gap:14px;width:100%;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--text);text-align:left}
+.srow b{color:var(--muted);font-weight:400;font-size:13.5px}
